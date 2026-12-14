@@ -1,5 +1,10 @@
 # Arcadia Pet Pulse
 
+## 2.7.1
+
+- Label basic attacks with the companion name. Show the latest hit in green on the selected target or in yellow with an arrow on other targets.
+- Hide unused buff fields for known damage actions.
+
 ## 2.7
 
 - Fix the chat handler for the client's two arguments. Use `/app` to toggle the monitor and `/app show` for settings.

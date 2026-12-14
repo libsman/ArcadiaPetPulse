@@ -105,7 +105,7 @@ end
 local function layout()
  setup()
  local n=0
- heading:SetText(C.pet and short(petLabel(),23) or L.missing.." · "..short(C.PreviousName(),15))
+ heading:SetText(C.pet and "Arcadia Pet Pulse" or L.missing.." · "..short(C.PreviousName(),15))
  heading:SetColor(unpack(colors[C.pet and "gold" or "red"]))
  APManage:SetText(C.pet and L.dismiss or L.summon)
  if C.pet or C.Remembered() then APManage:Enable() else APManage:Disable() end
@@ -113,7 +113,7 @@ local function layout()
    n=n+1
    local f=display[n]
    f.row=r;f.icon:SetFile(r.icon)
-   f.title:SetText((r.slot and r.slot.."  " or "")..short(r.name,suffix and 16 or 22)..(suffix and " · "..suffix or ""))
+   f.title:SetText((r.slot and r.slot.."  " or "")..short(r.slot and r.name or petLabel(),suffix and 16 or 22)..(suffix and " · "..suffix or ""))
    visible(_G["APUse"..n],C.Buffs(r)~=nil and r.id~=497972)
  end
  for _,r in ipairs(C.rows) do
@@ -220,11 +220,15 @@ function C.FocusOff()
  APYellow:ClearFocus();APRed:ClearFocus()
  for _,f in ipairs(settingsRows) do f.buff:ClearFocus() end
 end
+local damageOnly={[494612]=true,[493382]=true,[492675]=true,[1490874]=true,[1491454]=true}
+local function showBuff(r)
+ return r and r.slot and r.id~=493385 and (not damageOnly[r.id] or C.Buffs(r)~=nil)
+end
 local function fill()
  initPanel()
  local stab,buffs
  for _,r in ipairs(C.rows) do
-  if r.id==493385 then stab=r elseif r.slot then buffs=true end
+  if r.id==493385 then stab=r elseif showBuff(r) then buffs=true end
  end
  local delta=(7-math.max(1,#C.rows))*34-(stab and 66 or 0)
  panel:SetSize(456,509-delta)
@@ -253,13 +257,13 @@ local function fill()
  local d=C.Settings()
  APAuto:SetChecked(d.mode~="off");APWarn:SetChecked(d.warn)
  APYellow:SetText(tostring(d.yellow));APRed:SetText(tostring(d.red))
- caption:SetText(C.pet and short(petLabel(),23) or L.missing)
+ caption:SetText(C.pet and "" or L.missing)
  for i,f in ipairs(settingsRows) do
   local r=C.rows[i]
-  visible(f.stripe,r);visible(f.show,r);visible(f.icon,r);visible(f.buff,r and r.slot and r.id~=493385)
+  visible(f.stripe,r);visible(f.show,r);visible(f.icon,r);visible(f.buff,showBuff(r))
   if r then
    f.show:SetChecked(C.Enabled(r));f.icon:SetFile(r.icon)
-   f.name:SetText((r.slot and r.slot.."   " or "")..short(r.name,30))
+   f.name:SetText((r.slot and r.slot.."   " or "")..short(r.slot and r.name or petLabel(),30))
    local ids=C.Buffs(r)
    f.original=ids and tostring(ids[1]) or ""
    f.buff:SetText(f.original)

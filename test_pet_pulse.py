@@ -209,12 +209,12 @@ class PetPulseTests(unittest.TestCase):
           C.ChooseMode(m);C.Save()
         end
         hit(1121,205,1490340,5);hit(1121,206,1494033,10)
-        assert(APPulseValue2.txt=='10' and not APPulseValue3.shown)
+        assert(APPulseValue2.txt=='→ 10' and not APPulseValue3.shown)
         mode('split');hit(1121,205,1490340,20);hit(1121,206,1494033,30)
-        assert(APPulseValue2.txt=='20' and APPulseValue3.txt=='30')
-        C.Event('PET_ACTIONBAR_UPDATE');tick();assert(APPulseValue3.txt=='30')
+        assert(APPulseValue2.txt=='20' and APPulseValue3.txt=='→ 30')
+        C.Event('PET_ACTIONBAR_UPDATE');tick();assert(APPulseValue3.txt=='→ 30')
         mode('area');hit(1121,206,1494035,40);hit(1121,205,493385,50)
-        assert(APPulseValue2.txt=='40' and not APPulseValue3.shown)
+        assert(APPulseValue2.txt=='→ 40' and not APPulseValue3.shown)
         mode('single');hit(1121,205,493385,60);hit(1121,205,1494035,70)
         assert(APPulseValue2.txt=='60' and not APPulseValue3.shown)
         mode('split');ids={493,1,1,1,493385,2,3,4,5,6};C.Event('PET_ACTIONBAR_UPDATE')
@@ -234,6 +234,17 @@ class PetPulseTests(unittest.TestCase):
         assert(APPulseValue3.txt=='Aktiv');C.Use(3);assert(not used)
         org=139348;ids={[5]=1490874};C.Event('UNIT_PET_CHANGED')
         hit(1121,206,1490874,120);assert(C.rows[2].amount==120)
+        """)
+    def test_off_target_feedback(self):
+        self.runlua("""
+        hit(1121,205,540000,12)
+        hit(1121,206,540000,21929456)
+        assert(APPulseName1.txt=='Chiron' and APPulseValue1.txt=='→ 21,9 Mio.')
+        assert(APPulseValue1.g==.82 and C.rows[1].amount==12)
+        C.Options();assert(APPulseOptName1.txt=='Chiron' and not APBuff2.shown);C.Save()
+        hit(1121,205,540000,13);assert(APPulseValue1.txt=='13' and APPulseValue1.g==1)
+        target=nil;tick();hit(1121,206,540000,99);assert(APPulseValue1.txt=='→ 99')
+        target=206;tick();assert(not C.rows[1].other)
         """)
     def test_languages(self):
         self.runlua("""

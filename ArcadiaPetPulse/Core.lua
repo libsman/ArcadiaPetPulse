@@ -1,4 +1,4 @@
-ArcadiaPetPulse={Locales={},version="2.7",rows={}}
+ArcadiaPetPulse={Locales={},version="2.7.1",rows={}}
 local C=ArcadiaPetPulse
 function C.Settings()
  if type(ArcadiaPetPulseDB)~="table" then ArcadiaPetPulseDB={} end
@@ -107,7 +107,6 @@ function C.Damage()
  C.Identity()
  if not C.pet or not low(_targetGUID) then return end
  local id,area=C.ActionId(tonumber(_skillID))
- if not C.target and not area then return end
  local row
  for _,r in ipairs(C.rows) do
   if id and r.id==id then row=r;break end
@@ -121,9 +120,12 @@ function C.Damage()
  end
  local now=GetTime()
  C.combat=true
- if area or low(_targetGUID)==C.target then
-  row.hit,row.amount,row.other=now,tonumber(_damage),nil
- else row.other=now end
+ local onTarget=low(_targetGUID)==C.target
+ if area or onTarget then
+  row.hit,row.amount=now,tonumber(_damage)
+ end
+ if onTarget then row.other=nil
+ else row.other={time=now,amount=tonumber(_damage)} end
 end
 function C.Check(now)
  if now<(C.nextCheck or 0) then return end
@@ -156,13 +158,13 @@ function C.State(r,now)
   if r.active then return L.active,"green" end
   return L.missing,"red"
  end
- local gap=now-(r.hit or C.since or now)
+ local gap=now-(r.other and r.other.time or r.hit or C.since or now)
+ if r.other and gap<d.yellow then return "→ "..C.Amount(r.other.amount),"yellow" end
  if r.hit and gap<d.yellow then return C.Amount(r.amount),"green" end
- if r.other and now-r.other<d.yellow then return L.other,"other" end
  if r.slot then
   if r.cd and r.cd>0 then return C.Decimal(r.cd).." s","neutral" end
   if r.used and now-r.used<d.yellow then return L.used,"neutral" end
-  if not r.hit then return L.ready,"neutral" end
+  if not r.hit and not r.other then return L.ready,"neutral" end
  end
  if not C.target then return L.target,"neutral" end
  if not C.combat then return L.ready,"neutral" end

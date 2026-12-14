@@ -10,12 +10,13 @@ Copy the inner `ArcadiaPetPulse` folder into `Interface/AddOns` and reload the U
 
 ## Reading the display
 
-Green shows recent damage or an active buff. Yellow and red show how long your pet has gone without landing a hit. For an aura, red means the buff is missing. Click its row to request that action. A cooldown does not count as a hit.
+Green shows damage on your selected target or an active buff. A yellow arrow marks damage on another target. Yellow and red show how long your pet has gone without landing a hit. For an aura, red means the buff is missing. Click its row to request that action. A cooldown does not count as a hit.
 
-Basic attacks follow your current target. Oak Walker's area strike can also register on secondary targets. The value is the last individual hit, not the sum across enemies.
+The first row uses the pet name for basic attacks. Oak Walker's area strike can also register on secondary targets. The value is the last individual hit, not the sum across enemies.
 
 [Commands and version history](ArcadiaPetPulse/CHANGELOG.md)
 
 ## Tests
 
 Install Python and Lupa, then run `python -m unittest -v test_pet_pulse`. The tests simulate client events using Lua 5.1.
+
