@@ -1,0 +1,15 @@
+Core.lua
+Locales/EN.lua
+Locales/DE.lua
+Locales/ES.lua
+Locales/FR.lua
+Locales/PL.lua
+Locales/RU.lua
+Locales/TR.lua
+Locales/CN.lua
+Locales/TW.lua
+Locales/JP.lua
+Locales/KR.lua
+Companions.lua
+View.xml
+ArcadiaPetPulse.lua

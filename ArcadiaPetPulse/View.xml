@@ -1,0 +1,493 @@
+<Ui xmlns="http://www.runewaker.com/">
+  <Frame name="ArcadiaPetPulseView" parent="UIParent" hidden="true" movable="true" frameStrata="HIGH" enableMouse="false">
+    <Size>
+      <AbsDimension x="334" y="30" />
+    </Size>
+    <Anchors>
+      <Anchor point="CENTER" />
+    </Anchors>
+    <Frames>
+      <Button name="APManage" inherits="UIPanelButtonTemplate">
+        <Size>
+          <AbsDimension x="111" y="24" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="218" y="3" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Request()</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APOpen" inherits="UIPanelButtonTemplate">
+        <Size>
+          <AbsDimension x="32" y="24" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="182" y="3" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Options()</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APUse1" hidden="true">
+        <Size>
+          <AbsDimension x="325" y="28" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="4" y="30" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Use(1)</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APUse2" hidden="true">
+        <Size>
+          <AbsDimension x="325" y="28" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="4" y="59" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Use(2)</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APUse3" hidden="true">
+        <Size>
+          <AbsDimension x="325" y="28" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="4" y="88" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Use(3)</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APUse4" hidden="true">
+        <Size>
+          <AbsDimension x="325" y="28" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="4" y="117" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Use(4)</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APUse5" hidden="true">
+        <Size>
+          <AbsDimension x="325" y="28" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="4" y="146" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Use(5)</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APUse6" hidden="true">
+        <Size>
+          <AbsDimension x="325" y="28" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="4" y="175" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Use(6)</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APUse7" hidden="true">
+        <Size>
+          <AbsDimension x="325" y="28" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="4" y="204" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Use(7)</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="ArcadiaPetPulseHandle" hidden="true" enableMouse="true">
+        <Size>
+          <AbsDimension x="334" y="30" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="0" y="0" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnLoad>this:RegisterForClicks("LeftButton","RightButton")</OnLoad>
+          <OnMouseDown>ArcadiaPetPulse.Down(key)</OnMouseDown>
+          <OnMouseUp>ArcadiaPetPulse.Up()</OnMouseUp>
+        </Scripts>
+      </Button>
+    </Frames>
+    <Scripts>
+      <OnUpdate>if ArcadiaPetPulse and ArcadiaPetPulse.Update then ArcadiaPetPulse.Update() end</OnUpdate>
+    </Scripts>
+  </Frame>
+  <Frame name="APSettings" parent="UIParent" hidden="true" movable="true" frameStrata="HIGH" inherits="UICommonFrameTemplate" enableMouse="true">
+    <Size>
+      <AbsDimension x="456" y="509" />
+    </Size>
+    <Anchors>
+      <Anchor point="CENTER" />
+    </Anchors>
+    <Frames>
+      <Button name="APClose" inherits="UIPanelButtonTemplate">
+        <Size>
+          <AbsDimension x="30" y="25" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="421" y="5" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Options()</OnClick>
+        </Scripts>
+      </Button>
+      <CheckButton name="APAuto" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="18" y="49" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <CheckButton name="APWarn" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="18" y="78" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <CheckButton name="APTrack1" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="20" y="150" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <EditBox name="APBuff1" inherits="UIPanelEditBoxTemplate" letters="8" numeric="true">
+        <Size>
+          <AbsDimension x="99" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="333" y="150" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <CheckButton name="APTrack2" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="20" y="184" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <EditBox name="APBuff2" inherits="UIPanelEditBoxTemplate" letters="8" numeric="true">
+        <Size>
+          <AbsDimension x="99" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="333" y="184" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <CheckButton name="APTrack3" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="20" y="218" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <EditBox name="APBuff3" inherits="UIPanelEditBoxTemplate" letters="8" numeric="true">
+        <Size>
+          <AbsDimension x="99" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="333" y="218" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <CheckButton name="APTrack4" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="20" y="252" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <EditBox name="APBuff4" inherits="UIPanelEditBoxTemplate" letters="8" numeric="true">
+        <Size>
+          <AbsDimension x="99" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="333" y="252" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <CheckButton name="APTrack5" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="20" y="286" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <EditBox name="APBuff5" inherits="UIPanelEditBoxTemplate" letters="8" numeric="true">
+        <Size>
+          <AbsDimension x="99" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="333" y="286" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <CheckButton name="APTrack6" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="20" y="320" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <EditBox name="APBuff6" inherits="UIPanelEditBoxTemplate" letters="8" numeric="true">
+        <Size>
+          <AbsDimension x="99" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="333" y="320" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <CheckButton name="APTrack7" inherits="UIPanelCheckButtonTemplate">
+        <Size>
+          <AbsDimension x="23" y="23" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="20" y="354" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+      </CheckButton>
+      <EditBox name="APBuff7" inherits="UIPanelEditBoxTemplate" letters="8" numeric="true">
+        <Size>
+          <AbsDimension x="99" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="333" y="354" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <EditBox name="APYellow" inherits="UIPanelEditBoxTemplate" letters="8">
+        <Size>
+          <AbsDimension x="75" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="123" y="406" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <EditBox name="APRed" inherits="UIPanelEditBoxTemplate" letters="8">
+        <Size>
+          <AbsDimension x="88" y="22" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="344" y="406" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnEnterPressed>this:ClearFocus()</OnEnterPressed>
+          <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
+        </Scripts>
+      </EditBox>
+      <Button name="APDock" inherits="UIPanelButtonTemplate">
+        <Size>
+          <AbsDimension x="145" y="25" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="21" y="464" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Command("dock")</OnClick>
+        </Scripts>
+      </Button>
+      <Button name="APSave" inherits="UIPanelButtonTemplate">
+        <Size>
+          <AbsDimension x="150" y="25" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="282" y="464" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Save()</OnClick>
+        </Scripts>
+      </Button>
+      <Frame name="APDrag" enableMouse="true">
+        <Size>
+          <AbsDimension x="409" y="32" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="2" y="3" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnMouseDown>APSettings:StartMoving("TOPLEFT")</OnMouseDown>
+          <OnMouseUp>APSettings:StopMovingOrSizing()</OnMouseUp>
+        </Scripts>
+      </Frame>
+    </Frames>
+    <Scripts>
+      <OnHide>ArcadiaPetPulse.FocusOff()</OnHide>
+    </Scripts>
+  </Frame>
+</Ui>
