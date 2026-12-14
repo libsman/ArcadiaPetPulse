@@ -1,4 +1,4 @@
-ArcadiaPetPulse={Locales={},version="2.6",rows={}}
+ArcadiaPetPulse={Locales={},version="2.6.1",rows={}}
 local C=ArcadiaPetPulse
 function C.Settings()
  if type(ArcadiaPetPulseDB)~="table" then ArcadiaPetPulseDB={} end
@@ -79,15 +79,22 @@ function C.Identity(force)
  if C.target~=target then C.target=target;C.Clear() end
  if force then C.Refresh() end
 end
+-- All nine variants share the same action name and image 578267.
+-- Only observed area variants can report a hit outside the selected target.
+local stab={
+ [493385]="single",[494602]="single",[498199]="single",[498233]="single",
+ [1490340]="single",[1494032]="variant",[1494033]="area",[1494034]="variant",[1494035]="area"
+}
+function C.ActionId(id)
+ if stab[id] then return 493385,stab[id]=="area" end
+ return id,false
+end
 function C.Damage()
  if not (_sourceIsPet==true or _sourceIsPet==1) or (tonumber(_damage) or 0)<=0 or _source~=UnitName("player") then return end
  if not low(_sourceGUID) or low(_sourceGUID)~=low(UnitGUID("pet")) then return end
  C.Identity()
  if not C.pet or not low(_targetGUID) then return end
- local id=tonumber(_skillID)
- -- Both Sepal Stab variants belong to the same Oak Walker action.
- local area=C.org==102324 and id==1494035
- if area then id=493385 end
+ local id,area=C.ActionId(tonumber(_skillID))
  if not C.target and not area then return end
  local row
  for _,r in ipairs(C.rows) do

@@ -1,5 +1,9 @@
 # Arcadia Pet Pulse
 
+## 2.6.1
+
+- Recognise Warden/Druid's single hit (1490340) and area hit (1494033) in the same Oak Walker row. Resolve all nine known strike IDs from the action bar and combat events without relying on translated names.
+
 ## 2.6
 
 - Use the companion's summoning icon for basic attacks when available.

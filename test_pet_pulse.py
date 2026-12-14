@@ -109,6 +109,19 @@ class PetPulseTests(unittest.TestCase):
         org=102803;ids[5]=494612;C.Event('UNIT_PET_CHANGED')
         hit(1121,205,1494035,17);assert(not C.rows[2].hit)
         """)
+    def test_warden_druid_stab(self):
+        self.runlua("""
+        org=102324
+        for _,id in ipairs({493385,494602,498199,498233,1490340,1494032,1494033,1494034,1494035}) do
+          ids[5]=id;C.Event('UNIT_PET_CHANGED')
+          hit(1121,205,1490340,2100000)
+          assert(#C.rows==2 and C.rows[2].amount==2100000)
+          hit(1121,206,1494033,1400000)
+          assert(C.rows[2].amount==1400000 and not C.rows[1].hit)
+          hit(1121,206,1490340,21);assert(C.rows[2].amount==1400000)
+          hit(1121,205,id,12);assert(C.rows[2].amount==12)
+        end
+        """)
     def test_flame_toggle_and_fairy_recall(self):
         self.runlua("""
         local known=491577

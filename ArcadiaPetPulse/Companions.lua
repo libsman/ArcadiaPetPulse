@@ -57,7 +57,8 @@ function C.Actions(org)
    if i==5 and not id then
     if org==102104 then id=493277 elseif org==102803 then id=494612 end
    end
-   if org==102324 and (id==1494035 or (i==5 and not id)) then id=493385 end
+   if org==102324 and i==5 and not id then id=493385 end
+   id=C.ActionId(id)
    local key=id and tostring(id) or "slot"..i
    rows[#rows+1]={slot=i,id=id,key=key,icon=icon,name=localized(id) or C.L.slot.." "..i,
     aura=aura[id],ignored=id==493508}
