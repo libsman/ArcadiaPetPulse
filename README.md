@@ -1,3 +1,5 @@
+<img align="right" width="104" alt="Spirit wolf and a golden pulse" src="assets/ArcadiaPetPulse.png">
+
 # Arcadia Pet Pulse
 
 A standalone companion monitor for Chronicles of Arcadia by Blackkid.
@@ -16,7 +18,11 @@ The first row uses the pet name for basic attacks. Oak Walker's area strike can 
 
 [Commands and version history](ArcadiaPetPulse/CHANGELOG.md)
 
+## Development
+
+[Release workflow](docs/RELEASING.md) · [CurseForge description](docs/CURSEFORGE.md)
+
 ## Tests
 
-Install Python and Lupa, then run `python -m unittest -v test_pet_pulse`. The tests simulate client events using Lua 5.1.
+Install Python and Lupa, then run `python -m unittest discover -v`. The tests simulate client events using Lua 5.1.
 
