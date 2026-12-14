@@ -1,5 +1,11 @@
 # Arcadia Pet Pulse
 
+## 2.6
+
+- Use the companion's summoning icon for basic attacks when available.
+- Group Oak Walker's two strike IDs (493385 and 1494035). Area hits on secondary targets refresh the skill row. Basic attacks still require the selected target.
+- Recall Flame Spirit with Flame Soul and use the dedicated fairy recall when learned. Recheck the pet and skill after confirmation.
+
 ## 2.5 · Local build
 
 This is a retrospective feature breakdown for the first distribution. The milestones below describe the scope of the current code. They are not separate published releases or historical Git tags.

@@ -91,6 +91,40 @@ class PetPulseTests(unittest.TestCase):
         org=102324;ids={[5]=493385};C.Event('UNIT_PET_CHANGED')
         hit(1121,206,493385,999);assert(APPulseValue2.txt=='999')
         """)
+    def test_oak_area_and_pet_icon(self):
+        self.runlua("""
+        function GetObjectInfo(id,key)
+          if id==493343 and key=='imageid' then return 578259 end
+          if id==578259 and key=='actfield' then return 'oak-icon' end
+        end
+        org=102324;ids={[5]=493385};C.Event('UNIT_PET_CHANGED')
+        assert(C.rows[1].icon=='oak-icon')
+        hit(1121,206,1494035,65800)
+        assert(C.rows[2].amount==65800 and not C.rows[1].hit)
+        hit(1121,206,540000,12);assert(not C.rows[1].hit)
+        hit(1122,206,1494035,1);assert(C.rows[2].amount==65800)
+        target=nil;tick();hit(1121,208,1494035,20);assert(C.rows[2].amount==20)
+        ids[5]=1494035;C.Event('PET_ACTIONBAR_UPDATE')
+        target=205;tick();hit(1121,205,493385,33);assert(C.rows[2].amount==33)
+        org=102803;ids[5]=494612;C.Event('UNIT_PET_CHANGED')
+        hit(1121,205,1494035,17);assert(not C.rows[2].hit)
+        """)
+    def test_flame_toggle_and_fairy_recall(self):
+        self.runlua("""
+        local known=491577
+        function GetSkillDetail(p,i) return 'skill',0,0,0,0,0,0,0,true,0,i==1 and 493645 or known end
+        function GetSkillHyperLink(p,i) return '|Hskill:'..(i==1 and 493645 or known)..' 1' end
+        org=101686;C.Event('UNIT_PET_CHANGED')
+        C.Request();dialog.OnCancel();assert(not cast)
+        C.Request();pet=nil;dialog.OnAccept();assert(not cast)
+        C.Event('UNIT_PET_CHANGED');C.Request();assert(cast==2)
+        pet=222;C.Event('UNIT_PET_CHANGED')
+        for _,id in ipairs({491577,492631,493327,497791}) do
+          known=id;cast=nil;C.Request();assert(not cast);dialog.OnAccept();assert(cast==2)
+        end
+        known=493330;org=102104;cast=nil;C.Event('UNIT_PET_CHANGED')
+        C.Request();dialog.OnAccept();assert(cast==2)
+        """)
     def test_fairy(self):
         self.runlua("""
         org=102104;ids={[5]=493277,[6]=493508};buffs={503734};C.Event('UNIT_PET_CHANGED')

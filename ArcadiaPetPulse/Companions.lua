@@ -3,7 +3,7 @@ local C=ArcadiaPetPulse
 local summon={
  [102803]=494212,[102297]=493333,[102324]=493343,[102325]=493344,
  [102646]=493992,[139345]=1490473,[139346]=1490520,[139347]=1490672,
- [139348]=1490531,[139493]=1491255,[101686]=493327,[140279]=494051,
+ [139348]=1490531,[139493]=1491255,[101686]=491577,[140279]=494051,
  [139220]=490236,[139492]=1491285,
  [102104]=493267,[102105]=493268,[102106]=493269,[102107]=493270,[102108]=493271
 }
@@ -27,8 +27,24 @@ function C.ClassKey()
  local a,b=UnitClassToken("player")
  return tostring(a).."/"..tostring(b)
 end
+local icons={}
+local function petIcon(org)
+ if icons[org] then return icons[org] end
+ local source=summon[org] or phantom[org] or org
+ if source and GetObjectInfo then
+  local image=tonumber((GetObjectInfo(source,"imageid")))
+  if image and image>0 then
+   local path=GetObjectInfo(image,"actfield")
+   if type(path)=="string" and path~="" and path~="0" then
+    icons[org]=path
+    return path
+   end
+  end
+ end
+ return "interface/icons/pet_skill_attack.dds"
+end
 function C.Actions(org)
- local rows={{key="white",name=C.L.white,icon="interface/icons/pet_skill_attack.dds",id=540000}}
+ local rows={{key="white",name=C.L.white,icon=petIcon(org),id=540000}}
  for i=5,10 do
   local icon=GetPetActionInfo(i)
   if type(icon)=="string" and icon~="" then
@@ -41,6 +57,7 @@ function C.Actions(org)
    if i==5 and not id then
     if org==102104 then id=493277 elseif org==102803 then id=494612 end
    end
+   if org==102324 and (id==1494035 or (i==5 and not id)) then id=493385 end
    local key=id and tostring(id) or "slot"..i
    rows[#rows+1]={slot=i,id=id,key=key,icon=icon,name=localized(id) or C.L.slot.." "..i,
     aura=aura[id],ignored=id==493508}
@@ -61,6 +78,18 @@ function C.FindSkill(id)
   end
  end
 end
+local function companionSkill(org,dismiss)
+ if org==101686 then
+  -- Flame Spirit toggles via the learned Flame Soul variant.
+  for _,id in ipairs({491577,492631,493327,497791}) do
+   if C.FindSkill(id) then return id end
+  end
+  return
+ end
+ if org==139492 or not dismiss then return summon[org] end
+ if org and ((org>=102104 and org<=102108) or org==139493) and C.FindSkill(493330) then return 493330 end
+ return 493645
+end
 local function cast(id)
  local p,s=C.FindSkill(id)
  if p then UseSkill(p,s) else print(C.L.unavailable) end
@@ -76,21 +105,24 @@ function C.Answer(ok)
    if id==q.phantom then PhantomSummon(id);return end
   end
   print(C.L.unavailable)
- elseif q.guid and UnitGUID("pet")==q.guid and UnitOrgID("pet")==q.org then
-  cast(493645)
+ elseif q.guid and UnitExists("pet") and not UnitIsDeadOrGhost("pet")
+   and UnitGUID("pet")==q.guid and tonumber((UnitOrgID("pet")))==q.org and companionSkill(q.org,true)==q.skill then
+  cast(q.skill)
  end
 end
 function C.Request()
  if pending then return end
  local org=C.Remembered()
  if UnitExists("pet") and not UnitIsDeadOrGhost("pet") then
-  if not C.FindSkill(493645) then print(C.L.unavailable);return end
-  pending={guid=UnitGUID("pet"),org=UnitOrgID("pet"),class=C.ClassKey()}
+  local active=tonumber((UnitOrgID("pet")))
+  local skill=companionSkill(active,true)
+  if not C.FindSkill(skill) then print(C.L.unavailable);return end
+  pending={guid=UnitGUID("pet"),org=active,class=C.ClassKey(),skill=skill}
   StaticPopup_Show("APP_DISMISS",UnitName("pet"))
  elseif org and phantom[org] then
   pending={phantom=phantom[org],org=org,class=C.ClassKey()}
   StaticPopup_Show("APP_PHANTOM",localized(org) or C.L.pet)
- elseif org then cast(summon[org]) else print(C.L.unavailable) end
+ elseif org then cast(companionSkill(org,false)) else print(C.L.unavailable) end
 end
 function C.RegisterDialogs()
  for key,msg in pairs({APP_DISMISS=C.L.confirm,APP_PHANTOM=C.L.cost}) do

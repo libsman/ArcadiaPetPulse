@@ -175,7 +175,7 @@ local function initPanel()
   local f=font(panel,k,x,y,w,26,size or 14,color)
   f:SetText(t);return f
  end
- label("Brand",36,5,370,"Arcadia Pet Pulse   ·   2.5","gold",16)
+ label("Brand",36,5,370,"Arcadia Pet Pulse   ·   "..C.version,"gold",16)
  APClose:SetText("X")
  label("AutoText",49,47,385,L.auto)
  label("WarnText",49,76,385,L.warn)
@@ -271,7 +271,7 @@ function C.Command(msg)
   C.Clear()
  elseif C.Valid(tonumber(a),tonumber(b)) then d.yellow,d.red=tonumber(a),tonumber(b)
  else
-  print("Arcadia Pet Pulse 2.5  |  /app  |  /app show  |  /app auto  |  /app dock")
+  print("Arcadia Pet Pulse "..C.version.."  |  /app  |  /app show  |  /app auto  |  /app dock")
   print(L.drag.."  |  /app 0.8 1.5  |  /app hits  |  /app all  |  /app reset")
   return
  end

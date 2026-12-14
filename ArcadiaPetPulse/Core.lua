@@ -1,4 +1,4 @@
-ArcadiaPetPulse={Locales={},version="2.5",rows={}}
+ArcadiaPetPulse={Locales={},version="2.6",rows={}}
 local C=ArcadiaPetPulse
 function C.Settings()
  if type(ArcadiaPetPulseDB)~="table" then ArcadiaPetPulseDB={} end
@@ -83,8 +83,12 @@ function C.Damage()
  if not (_sourceIsPet==true or _sourceIsPet==1) or (tonumber(_damage) or 0)<=0 or _source~=UnitName("player") then return end
  if not low(_sourceGUID) or low(_sourceGUID)~=low(UnitGUID("pet")) then return end
  C.Identity()
- if not C.pet or not C.target or not low(_targetGUID) then return end
+ if not C.pet or not low(_targetGUID) then return end
  local id=tonumber(_skillID)
+ -- Both Sepal Stab variants belong to the same Oak Walker action.
+ local area=C.org==102324 and id==1494035
+ if area then id=493385 end
+ if not C.target and not area then return end
  local row
  for _,r in ipairs(C.rows) do
   if id and r.id==id then row=r;break end
@@ -93,7 +97,7 @@ function C.Damage()
  if not row then return end
  local now=GetTime()
  C.combat=true
- if low(_targetGUID)==C.target then
+ if area or low(_targetGUID)==C.target then
   row.hit,row.amount,row.other=now,tonumber(_damage),nil
  else row.other=now end
 end
