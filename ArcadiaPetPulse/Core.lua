@@ -1,4 +1,4 @@
-ArcadiaPetPulse={Locales={},version="2.6.1",rows={}}
+ArcadiaPetPulse={Locales={},version="2.7",rows={}}
 local C=ArcadiaPetPulse
 function C.Settings()
  if type(ArcadiaPetPulseDB)~="table" then ArcadiaPetPulseDB={} end
@@ -34,6 +34,7 @@ function C.Enabled(r)
  return true
 end
 function C.Buffs(r)
+ if r.id==493385 then return nil end
  local v=C.Config(r).buff
  if v==0 then return nil end
  if v then return {v} end
@@ -41,7 +42,10 @@ function C.Buffs(r)
 end
 function C.Clear()
  C.since=nil
- for _,r in ipairs(C.rows) do r.hit,r.amount,r.other=nil,nil,nil end
+ for _,r in ipairs(C.rows) do
+  r.hit,r.amount,r.other=nil,nil,nil
+  if r.areaRow then r.areaRow.hit,r.areaRow.amount,r.areaRow.other=nil,nil,nil end
+ end
 end
 local function low(v)
  local n=tonumber(v)
@@ -52,9 +56,16 @@ function C.Refresh()
  local rows=org and C.Actions(org) or {}
  C.fairy=org and ((org>=102104 and org<=102108) or org==139493)
  for _,r in ipairs(rows) do
+  if r.id==493385 then
+   r.mode=C.Config(r).mode or "combined"
+   if r.mode=="split" then
+    r.areaRow={key=r.key,id=r.id,slot=r.slot,icon=r.icon,name=r.name,mode="area"}
+   end
+  end
   for _,old in ipairs(C.rows) do
-   if old.key==r.key then
+   if old.key==r.key and old.mode==r.mode then
     r.hit,r.amount,r.other,r.cd,r.used=old.hit,old.amount,old.other,old.cd,old.used
+    if r.areaRow and old.areaRow then r.areaRow=old.areaRow end
    end
   end
  end
@@ -80,14 +91,15 @@ function C.Identity(force)
  if force then C.Refresh() end
 end
 -- All nine variants share the same action name and image 578267.
--- Only observed area variants can report a hit outside the selected target.
+-- 1494033/35 observed in combat. 32/34 share the reduced area damage coefficient.
 local stab={
  [493385]="single",[494602]="single",[498199]="single",[498233]="single",
- [1490340]="single",[1494032]="variant",[1494033]="area",[1494034]="variant",[1494035]="area"
+ [1490340]="single",[1494032]="area",[1494033]="area",[1494034]="area",[1494035]="area"
 }
+local aliases={[494209]=493382,[1491508]=493386,[1491545]=492675}
 function C.ActionId(id)
  if stab[id] then return 493385,stab[id]=="area" end
- return id,false
+ return aliases[id] or id,id==1490874
 end
 function C.Damage()
  if not (_sourceIsPet==true or _sourceIsPet==1) or (tonumber(_damage) or 0)<=0 or _source~=UnitName("player") then return end
@@ -99,9 +111,14 @@ function C.Damage()
  local row
  for _,r in ipairs(C.rows) do
   if id and r.id==id then row=r;break end
-  if _skill and r.slot and r.name==_skill then row=r end
+  if (not id or id==0) and _skill and r.slot and r.name==_skill then row=r end
  end
  if not row then return end
+ if row.id==493385 then
+  if not stab[tonumber(_skillID)] and row.mode~="combined" then return end
+  if (row.mode=="single" and area) or (row.mode=="area" and not area) then return end
+  if area and row.areaRow then row=row.areaRow end
+ end
  local now=GetTime()
  C.combat=true
  if area or low(_targetGUID)==C.target then
@@ -125,7 +142,7 @@ function C.Check(now)
    end
    r.active=false
    for _,id in ipairs(ids) do if buffs[id] then r.active=true end end
-  elseif r.slot then
+  elseif r.slot and r.id~=493385 then
    local _,remaining=GetPetActionCooldown(r.slot)
    local cd=tonumber(remaining) or 0
    if cd>0 and r.cd==0 then r.used=now end

@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.RU={
+    combined="Вместе",
+    split="Раздельно",
+    single="Одна цель",
+    area="Только AoE",
+    st="Цель",
+    aoe="AoE",
     white="Автоатака",
     slot="Ячейка",
     pet="Спутник",

@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.CN={
+    combined="合并",
+    split="分开",
+    single="仅单体",
+    area="仅范围",
+    st="单体",
+    aoe="范围",
     white="普通攻击",
     slot="栏位",
     pet="伙伴",

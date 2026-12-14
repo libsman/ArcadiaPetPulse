@@ -1,5 +1,13 @@
 # Arcadia Pet Pulse
 
+## 2.7
+
+- Fix the chat handler for the client's two arguments. Use `/app` to toggle the monitor and `/app show` for settings.
+- Choose combined hits (default), independent single and area rows, single only or area only for Oak Walker's strike. Both variants keep independent timers when split.
+- Use the native highlighted buttons, gold dividers and alternating rows. Localise the new controls in all eleven languages.
+- Match alternate IDs for Oak Spirit's punch, magic interference and Flame Spirit's damage. Track the owner's magic flow buff and recognise secondary targets for the shadow companion's area attack.
+- Area IDs 1494033 and 1494035 were observed in combat. The classification of 1494032 and 1494034 is inferred from the matching reduced damage coefficients.
+
 ## 2.6.1
 
 - Recognise Warden/Druid's single hit (1490340) and area hit (1494033) in the same Oak Walker row. Resolve all nine known strike IDs from the action bar and combat events without relying on translated names.

@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.PL={
+    combined="Razem",
+    split="Osobno",
+    single="Jeden cel",
+    area="Tylko obszar",
+    st="Cel",
+    aoe="Obszar",
     white="Atak podstawowy",
     slot="Pole",
     pet="Towarzysz",

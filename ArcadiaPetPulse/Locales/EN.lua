@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.EN={
+    combined="Combined",
+    split="Separate",
+    single="Single only",
+    area="AoE only",
+    st="Single",
+    aoe="AoE",
     white="Basic attack",
     slot="Slot",
     pet="Companion",

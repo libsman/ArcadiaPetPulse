@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.DE={
+    combined="Zusammen",
+    split="Getrennt",
+    single="Nur Single",
+    area="Nur AoE",
+    st="Single",
+    aoe="AoE",
     white="Whitehit",
     slot="Slot",
     pet="Begleiter",

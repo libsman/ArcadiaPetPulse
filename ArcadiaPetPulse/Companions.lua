@@ -13,6 +13,7 @@ for i=0,20 do
  phantom[npc]=250000+i
 end
 local aura={
+ [497972]={620185},[493263]={503535},
  [493277]={1500756}, -- owner only, not the group aura 503734
  [493278]={503736,1501653},[493279]={503459},[493280]={503461,506535,623019},
  [493281]={503507,503742,623016},[499966]={623016},[499970]={623019}
@@ -58,9 +59,10 @@ function C.Actions(org)
     if org==102104 then id=493277 elseif org==102803 then id=494612 end
    end
    if org==102324 and i==5 and not id then id=493385 end
+   local actual=id
    id=C.ActionId(id)
    local key=id and tostring(id) or "slot"..i
-   rows[#rows+1]={slot=i,id=id,key=key,icon=icon,name=localized(id) or C.L.slot.." "..i,
+   rows[#rows+1]={slot=i,id=id,key=key,icon=icon,name=localized(actual) or localized(id) or C.L.slot.." "..i,
     aura=aura[id],ignored=id==493508}
   end
  end

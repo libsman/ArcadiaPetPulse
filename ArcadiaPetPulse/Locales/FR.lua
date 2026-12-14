@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.FR={
+    combined="Grouper",
+    split="Séparer",
+    single="Cible seule",
+    area="Zone seule",
+    st="Cible",
+    aoe="Zone",
     white="Attaque de base",
     slot="Case",
     pet="Familier",

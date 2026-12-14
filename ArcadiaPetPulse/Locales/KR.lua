@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.KR={
+    combined="통합",
+    split="분리",
+    single="단일만",
+    area="광역만",
+    st="단일",
+    aoe="광역",
     white="기본 공격",
     slot="슬롯",
     pet="소환수",

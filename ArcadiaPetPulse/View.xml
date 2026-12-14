@@ -142,6 +142,21 @@
           <OnClick>ArcadiaPetPulse.Use(7)</OnClick>
         </Scripts>
       </Button>
+      <Button name="APUse8" hidden="true">
+        <Size>
+          <AbsDimension x="325" y="28" />
+        </Size>
+        <Anchors>
+          <Anchor point="TOPLEFT">
+            <Offset>
+              <AbsDimension x="4" y="233" />
+            </Offset>
+          </Anchor>
+        </Anchors>
+        <Scripts>
+          <OnClick>ArcadiaPetPulse.Use(8)</OnClick>
+        </Scripts>
+      </Button>
       <Button name="ArcadiaPetPulseHandle" hidden="true" enableMouse="true">
         <Size>
           <AbsDimension x="334" y="30" />
@@ -439,6 +454,26 @@
           <OnEscapePressed>this:ClearFocus()</OnEscapePressed>
         </Scripts>
       </EditBox>
+      <Button name="APStab1" inherits="UIPanelButtonTemplate" hidden="true">
+        <Size><AbsDimension x="100" y="26" /></Size>
+        <Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="20" y="350" /></Offset></Anchor></Anchors>
+        <Scripts><OnClick>ArcadiaPetPulse.ChooseMode("combined")</OnClick></Scripts>
+      </Button>
+      <Button name="APStab2" inherits="UIPanelButtonTemplate" hidden="true">
+        <Size><AbsDimension x="100" y="26" /></Size>
+        <Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="125" y="350" /></Offset></Anchor></Anchors>
+        <Scripts><OnClick>ArcadiaPetPulse.ChooseMode("split")</OnClick></Scripts>
+      </Button>
+      <Button name="APStab3" inherits="UIPanelButtonTemplate" hidden="true">
+        <Size><AbsDimension x="100" y="26" /></Size>
+        <Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="230" y="350" /></Offset></Anchor></Anchors>
+        <Scripts><OnClick>ArcadiaPetPulse.ChooseMode("single")</OnClick></Scripts>
+      </Button>
+      <Button name="APStab4" inherits="UIPanelButtonTemplate" hidden="true">
+        <Size><AbsDimension x="100" y="26" /></Size>
+        <Anchors><Anchor point="TOPLEFT"><Offset><AbsDimension x="335" y="350" /></Offset></Anchor></Anchors>
+        <Scripts><OnClick>ArcadiaPetPulse.ChooseMode("area")</OnClick></Scripts>
+      </Button>
       <Button name="APDock" inherits="UIPanelButtonTemplate">
         <Size>
           <AbsDimension x="145" y="25" />

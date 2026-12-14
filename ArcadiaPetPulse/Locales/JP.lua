@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.JP={
+    combined="まとめる",
+    split="分ける",
+    single="単体のみ",
+    area="範囲のみ",
+    st="単体",
+    aoe="範囲",
     white="通常攻撃",
     slot="スロット",
     pet="ペット",

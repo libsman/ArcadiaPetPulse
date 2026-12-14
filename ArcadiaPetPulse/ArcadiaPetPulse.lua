@@ -74,14 +74,15 @@ end
 local display,heading,settingsRows={},nil,{}
 local function setup()
  if heading then return end
- rect(view,"Header",0,0,W,30,.04,.055,.075,.94)
+ rect(view,"Header",0,0,W,29,.13,.095,.055,.96)
+ rect(view,"Edge",0,29,W,1,.80,.62,.31,.95)
  heading=font(view,"Title",10,0,168,30,14,"gold")
  APOpen:SetText("...")
  ArcadiaPetPulseHandle:SetFrameLevel(20)
- for i=1,7 do
+ for i=1,8 do
   local y=30+(i-1)*29
   display[i]={
-   bg=rect(view,"Bg"..i,0,y,W,28,.025,.033,.05,.89),
+   bg=rect(view,"Bg"..i,0,y,W,28,i%2==1 and .055 or .1,.055,.04,.94),
    bar=rect(view,"Bar"..i,0,y,3,28,1,1,1),
    icon=make(view,"Texture","Icon"..i,8,y+3,22,22,2),
    title=font(view,"Name"..i,38,y,176,28,13),
@@ -108,13 +109,17 @@ local function layout()
  heading:SetColor(unpack(colors[C.pet and "gold" or "red"]))
  APManage:SetText(C.pet and L.dismiss or L.summon)
  if C.pet or C.Remembered() then APManage:Enable() else APManage:Disable() end
- for _,r in ipairs(C.rows) do
-  if C.Enabled(r) then
+ local function add(r,suffix)
    n=n+1
    local f=display[n]
    f.row=r;f.icon:SetFile(r.icon)
-   f.title:SetText((r.slot and r.slot.."  " or "")..short(r.name,22))
-   visible(_G["APUse"..n],C.Buffs(r)~=nil)
+   f.title:SetText((r.slot and r.slot.."  " or "")..short(r.name,suffix and 16 or 22)..(suffix and " · "..suffix or ""))
+   visible(_G["APUse"..n],C.Buffs(r)~=nil and r.id~=497972)
+ end
+ for _,r in ipairs(C.rows) do
+  if C.Enabled(r) then
+   add(r,(r.mode=="split" or r.mode=="single") and L.st or r.mode=="area" and L.aoe)
+   if r.areaRow then add(r.areaRow,L.aoe) end
   end
  end
  for i,f in ipairs(display) do
@@ -128,7 +133,7 @@ local function layout()
 end
 function C.Use(i)
  local r=display[i] and display[i].row
- if not r or not r.slot or not C.Buffs(r) or IsShiftKeyDown() then return end
+ if not r or not r.slot or r.id==497972 or not C.Buffs(r) or IsShiftKeyDown() then return end
  local old=C.pet
  C.Identity()
  if not old or old~=C.pet then return end
@@ -168,24 +173,36 @@ function C.Update()
  render(now)
 end
 local panel=APSettings
-local caption,signature
+local caption,signature,choice
+local modes={"combined","split","single","area"}
+function C.ChooseMode(mode)
+ choice=mode
+ for i,k in ipairs(modes) do
+  local button=_G["APStab"..i]
+  if k==mode then button:LockHighlight() else button:UnlockHighlight() end
+ end
+end
 local function initPanel()
  if caption then return end
  local function label(k,x,y,w,t,color,size)
   local f=font(panel,k,x,y,w,26,size or 14,color)
   f:SetText(t);return f
  end
- label("Brand",36,5,370,"Arcadia Pet Pulse   ·   "..C.version,"gold",16)
+ local brand=label("Brand",44,4,356,"Arcadia Pet Pulse   ·   "..C.version,"gold",16)
+ brand:SetJustifyHType("CENTER")
  APClose:SetText("X")
  label("AutoText",49,47,385,L.auto)
  label("WarnText",49,76,385,L.warn)
  label("TrackText",21,114,112,L.options,"gold")
- caption=label("Pet",130,114,199,"","green")
+ rect(panel,"TrackBand",17,113,422,28,.22,.16,.08,.72)
+ caption=label("Pet",136,114,191,"","gold")
+ label("StabTitle",21,350,412,"","gold")
  label("BuffText",334,114,105,L.buff,"gold")
  rect(panel,"Rule",20,141,414,1,.48,.4,.24)
  for i=1,7 do
   local y=150+(i-1)*34
-  settingsRows[i]={icon=make(panel,"Texture","OptIcon"..i,53,y,23,23,2),
+  settingsRows[i]={stripe=rect(panel,"Stripe"..i,17,y-5,422,33,.03,.022,.015,i%2==1 and .72 or .35),
+    icon=make(panel,"Texture","OptIcon"..i,53,y,23,23,2),
     name=label("OptName"..i,85,y-1,240,""),show=_G["APTrack"..i],buff=_G["APBuff"..i]}
  end
  rect(panel,"Rule2",20,394,414,1,.48,.4,.24)
@@ -205,13 +222,29 @@ function C.FocusOff()
 end
 local function fill()
  initPanel()
- local delta=(7-math.max(1,#C.rows))*34
+ local stab,buffs
+ for _,r in ipairs(C.rows) do
+  if r.id==493385 then stab=r elseif r.slot then buffs=true end
+ end
+ local delta=(7-math.max(1,#C.rows))*34-(stab and 66 or 0)
  panel:SetSize(456,509-delta)
  local function move(f,x,y)
   f:ClearAllAnchors()
   f:SetAnchor("TOPLEFT","TOPLEFT",panel,x,y-delta)
  end
  move(APPulseRule2,20,394)
+ visible(APPulseBuffText,buffs)
+ visible(APPulseStabTitle,stab)
+ if stab then
+  APPulseStabTitle:SetText(stab.name)
+  move(APPulseStabTitle,21,326)
+  C.ChooseMode(stab.mode)
+ end
+ for i,k in ipairs(modes) do
+  local button=_G["APStab"..i]
+  visible(button,stab)
+  if stab then button:SetText(L[k]);move(button,20+(i-1)*105,356) end
+ end
  move(APPulseYellowText,21,403);move(APYellow,123,406)
  move(APPulseRedText,225,403);move(APRed,344,406)
  move(APPulseDragText,21,431)
@@ -223,7 +256,7 @@ local function fill()
  caption:SetText(C.pet and short(petLabel(),23) or L.missing)
  for i,f in ipairs(settingsRows) do
   local r=C.rows[i]
-  visible(f.show,r);visible(f.icon,r);visible(f.buff,r and r.slot)
+  visible(f.stripe,r);visible(f.show,r);visible(f.icon,r);visible(f.buff,r and r.slot and r.id~=493385)
   if r then
    f.show:SetChecked(C.Enabled(r));f.icon:SetFile(r.icon)
    f.name:SetText((r.slot and r.slot.."   " or "")..short(r.name,30))
@@ -250,12 +283,13 @@ function C.Save()
  for i,r in ipairs(C.rows) do
   local cfg,f=C.Config(r),settingsRows[i]
   cfg.show=f.show:IsChecked() and true or false
-  if r.slot and f.buff:GetText()~=f.original then
+  if r.id==493385 then cfg.mode=choice
+  elseif r.slot and f.buff:GetText()~=f.original then
    cfg.buff=tonumber(f.buff:GetText()) or 0
    if r.aura and r.aura[1]==cfg.buff then cfg.buff=nil end
   end
  end
- panel:Hide();C.dirty=true;C.nextCheck=0;render(GetTime())
+ panel:Hide();C.Refresh();render(GetTime())
 end
 function C.Command(msg)
  local d=C.Settings()
@@ -296,5 +330,8 @@ SaveVariablesPerCharacter("ArcadiaPetPulseDB")
 for _,e in ipairs({"PET_ACTIONBAR_SHOW","PET_ACTIONBAR_HIDE","PET_ACTIONBAR_UPDATE","VARIABLES_LOADED","LOADING_END","PLAYER_ENTER_COMBAT","PLAYER_LEAVE_COMBAT","COMBATMETER_DAMAGE","PLAYER_TARGET_CHANGED","UNIT_PET_CHANGED","UNIT_CLASS_CHANGED","ZONE_CHANGED"}) do f:RegisterEvent(e) end
 f:SetScripts("OnEvent","ArcadiaPetPulse.Event(event)")
 SLASH_ARCADIAPETPULSE1="/app"
-SlashCmdList["ARCADIAPETPULSE"]=C.Command
+SlashCmdList["ARCADIAPETPULSE"]=function(editBox,msg)
+ if type(editBox)=="string" and msg==nil then msg=editBox end
+ C.Command(msg)
+end
 C.RegisterDialogs()

@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.TR={
+    combined="Birlikte",
+    split="Ayrı",
+    single="Tek hedef",
+    area="Sadece alan",
+    st="Tek",
+    aoe="Alan",
     white="Temel saldırı",
     slot="Yuva",
     pet="Yoldaş",

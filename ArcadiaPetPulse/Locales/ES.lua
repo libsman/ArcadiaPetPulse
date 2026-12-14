@@ -1,4 +1,10 @@
 ArcadiaPetPulse.Locales.ES={
+    combined="Juntos",
+    split="Separados",
+    single="Solo objetivo",
+    area="Solo área",
+    st="Objetivo",
+    aoe="Área",
     white="Ataque básico",
     slot="Ranura",
     pet="Mascota",

@@ -45,7 +45,10 @@ class PetPulseTests(unittest.TestCase):
           function t:GetText() return self.txt end
           function t:SetChecked(v) self.checked=v end
           function t:IsChecked() return self.checked end
-          function t:SetAnchor(p,q,f) self.anchor=f end
+          function t:SetAnchor(p,q,f,x,y) self.anchor=f;self.x=x;self.y=y end
+          function t:SetSize(w,h) self.width=w;self.height=h end
+          function t:LockHighlight() self.selected=true end
+          function t:UnlockHighlight() self.selected=false end
           function t:SetColor(r,g,b) self.r=r;self.g=g end
           setmetatable(t,{__index=function() return function() end end})
           _G[key]=t;return t
@@ -186,6 +189,51 @@ class PetPulseTests(unittest.TestCase):
         pet=nil;C.Event('UNIT_PET_CHANGED')
         C.Request();dialog.OnCancel();assert(not summoned)
         C.Request();dialog.OnAccept();assert(summoned==250020)
+        """)
+    def test_live_slash_signature(self):
+        self.runlua("""
+        local slash=SlashCmdList.ARCADIAPETPULSE
+        assert(SLASH_ARCADIAPETPULSE1=='/app')
+        slash({},'');assert(not ArcadiaPetPulseView.shown)
+        slash({},nil);assert(ArcadiaPetPulseView.shown)
+        slash({},' show ');assert(APSettings.shown and not APStab1.shown)
+        slash({},'show');assert(not APSettings.shown)
+        """)
+    def test_modes(self):
+        self.runlua("""
+        org=102324;ids={[5]=1490340};C.Event('UNIT_PET_CHANGED')
+        local function mode(m)
+          SlashCmdList.ARCADIAPETPULSE({},'show')
+          assert(APStab1.shown and not APBuff2.shown)
+          assert(APStab1.y+26<APPulseRule2.y and APSave.y+26<APSettings.height)
+          C.ChooseMode(m);C.Save()
+        end
+        hit(1121,205,1490340,5);hit(1121,206,1494033,10)
+        assert(APPulseValue2.txt=='10' and not APPulseValue3.shown)
+        mode('split');hit(1121,205,1490340,20);hit(1121,206,1494033,30)
+        assert(APPulseValue2.txt=='20' and APPulseValue3.txt=='30')
+        C.Event('PET_ACTIONBAR_UPDATE');tick();assert(APPulseValue3.txt=='30')
+        mode('area');hit(1121,206,1494035,40);hit(1121,205,493385,50)
+        assert(APPulseValue2.txt=='40' and not APPulseValue3.shown)
+        mode('single');hit(1121,205,493385,60);hit(1121,205,1494035,70)
+        assert(APPulseValue2.txt=='60' and not APPulseValue3.shown)
+        mode('split');ids={493,1,1,1,493385,2,3,4,5,6};C.Event('PET_ACTIONBAR_UPDATE')
+        assert(APPulseValue8.shown);C.Options();assert(APStab2.selected and APSettings.height==575)
+        C.Save();target=206;tick();assert(not C.rows[2].areaRow.hit)
+        """)
+    def test_aliases(self):
+        self.runlua("""
+        for _,v in ipairs({{102297,493382,494209},{102324,493386,1491508},{101686,492675,1491545}}) do
+          org=v[1];ids={[5]=v[2]};C.Event('UNIT_PET_CHANGED')
+          hit(1121,205,v[3],500);assert(C.rows[2].amount==500)
+          _skill=C.rows[2].name;hit(1121,205,492303,1);assert(C.rows[2].amount==500)
+          ids[5]=v[3];C.Event('PET_ACTIONBAR_UPDATE');hit(1121,205,v[2],200)
+          assert(C.rows[2].amount==200)
+        end
+        ids[6]=497972;buffs={620185};C.Event('PET_ACTIONBAR_UPDATE')
+        assert(APPulseValue3.txt=='Aktiv');C.Use(3);assert(not used)
+        org=139348;ids={[5]=1490874};C.Event('UNIT_PET_CHANGED')
+        hit(1121,206,1490874,120);assert(C.rows[2].amount==120)
         """)
     def test_languages(self):
         self.runlua("""
