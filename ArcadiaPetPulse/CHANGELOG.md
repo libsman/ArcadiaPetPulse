@@ -1,5 +1,11 @@
 # Arcadia Pet Pulse
 
+## 2.8.0
+
+- See your pet's latest damage in a compact panel, 244 pixels wide with 23 pixels per row.
+- Each row now has a subtle background tint matching the hit or buff status.
+- Hover over the monitor to open settings or dismiss your pet. When your pet is missing, the summon button stays visible if the reminder is enabled.
+
 ## 2.7.1
 
 - Label basic attacks with the companion name. Show the latest hit in green on the selected target or in yellow with an arrow on other targets.

@@ -1,4 +1,4 @@
-ArcadiaPetPulse={Locales={},version="2.7.1",rows={}}
+ArcadiaPetPulse={Locales={},version="2.8.0",rows={}}
 local C=ArcadiaPetPulse
 function C.Settings()
  if type(ArcadiaPetPulseDB)~="table" then ArcadiaPetPulseDB={} end

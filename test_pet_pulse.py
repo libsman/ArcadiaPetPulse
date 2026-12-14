@@ -20,6 +20,8 @@ class PetPulseTests(unittest.TestCase):
         function UnitGUID(unit) if unit=='pet' then return pet else return target end end
         function UnitIsDeadOrGhost() return dead end
         function UnitCanAttack() return true end
+        function GetCursorPos() return mx or 0,my or 0 end
+        function GetUIScale() return 1 end
         function GetTime() return now end
         function GetPlayerCombatState() return false end
         function TEXT(k) return "Name"..k end
@@ -37,6 +39,7 @@ class PetPulseTests(unittest.TestCase):
         function IsShiftKeyDown() return false end
         function CreateUIComponent(kind,key)
           local t={shown=false,txt="",GetName=function() return key end}
+          function t:GetPos() return 100,100 end
           function t:GetSize() return 1920,1080 end
           function t:Show() self.shown=true end
           function t:Hide() self.shown=false end
@@ -70,6 +73,16 @@ class PetPulseTests(unittest.TestCase):
             else:
                 lua.execute((root/file).read_bytes())
         lua.execute("C=ArcadiaPetPulse;C.Event('VARIABLES_LOADED');C.Event('PLAYER_ENTER_COMBAT');_sourceIsPet=true")
+
+    def test_compact_hover(self):
+        self.runlua("""
+        tick();assert(ArcadiaPetPulseView.width==244 and ArcadiaPetPulseView.height==46)
+        assert(not APManage.shown and not APOpen.shown)
+        mx=130;my=110;tick();assert(APManage.shown and APManage.y==-24)
+        my=90;tick();assert(APManage.shown)
+        mx=500;tick();assert(not APManage.shown)
+        pet=nil;C.Event('UNIT_PET_CHANGED');assert(APManage.shown and APManage.y==0)
+        """)
 
     def test_owner_pet_and_skill(self):
         self.runlua("""

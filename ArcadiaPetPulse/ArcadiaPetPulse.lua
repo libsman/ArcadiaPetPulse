@@ -4,7 +4,7 @@ lang=({KO="KR",JA="JP",ZH="CN"})[lang] or lang
 local L=C.Locales[lang] or C.Locales.EN
 C.L=L
 local view=ArcadiaPetPulseView
-local W,H=334,31
+local W,H=244,25
 local colors={green={.36,1,.57},red={1,.34,.31},yellow={1,.82,.22},neutral={.78,.81,.86},other={1,.56,.14},gold={1,.83,.4}}
 local drag,dock,shift,lastCheck
 local function place()
@@ -72,21 +72,46 @@ local function rect(p,n,x,y,w,h,r,g,b,a)
  return t
 end
 local display,heading,settingsRows={},nil,{}
+local function position(f,x,y,w,h)
+ f:ClearAllAnchors()
+ f:SetAnchor("TOPLEFT","TOPLEFT",view,x,y)
+ f:SetSize(w,h)
+end
+local expanded,above
+local function controls(force)
+ local x,y=view:GetPos()
+ local mx,my=GetCursorPos()
+ local scale=GetUIScale()
+ local top=y and y>=25*scale
+ local show=force
+ if not force then
+  show=not drag and x and y and mx>=x and mx<=x+W*scale
+   and my>=y-(top and expanded and 25*scale or 0)
+   and my<=y+(H+(not top and expanded and 25 or 0))*scale or false
+ end
+ if expanded==show and above==top then return end
+ expanded,above=show,top
+ local offset=force and 0 or top and -24 or H
+ position(APOpen,0,offset,force and 31 or 119,24)
+ position(APManage,W-119,offset,119,24)
+ APOpen:SetText(force and "..." or L.options)
+ visible(APOpen,show);visible(APManage,show)
+end
 local function setup()
  if heading then return end
- rect(view,"Header",0,0,W,29,.13,.095,.055,.96)
- rect(view,"Edge",0,29,W,1,.80,.62,.31,.95)
- heading=font(view,"Title",10,0,168,30,14,"gold")
- APOpen:SetText("...")
+ rect(view,"Header",0,0,W,24,.08,.063,.045,.94)
+ rect(view,"Edge",0,24,W,1,.80,.62,.31,.95)
+ heading=font(view,"Title",35,0,87,24,11,"gold")
  ArcadiaPetPulseHandle:SetFrameLevel(20)
  for i=1,8 do
-  local y=30+(i-1)*29
+  local y=(i-1)*23
+  position(_G["APUse"..i],4,y,W-4,22)
   display[i]={
-   bg=rect(view,"Bg"..i,0,y,W,28,i%2==1 and .055 or .1,.055,.04,.94),
-   bar=rect(view,"Bar"..i,0,y,3,28,1,1,1),
-   icon=make(view,"Texture","Icon"..i,8,y+3,22,22,2),
-   title=font(view,"Name"..i,38,y,176,28,13),
-   value=font(view,"Value"..i,215,y,109,28,13,"neutral",true)
+   bg=rect(view,"Bg"..i,0,y,W,22,.036,.045,.052,.87),
+   bar=rect(view,"Bar"..i,0,y,3,22,1,1,1),
+   icon=make(view,"Texture","Icon"..i,6,y+2,18,18,2),
+   title=font(view,"Name"..i,29,y,114,22,12),
+   value=font(view,"Value"..i,144,y,94,22,13,"neutral",true)
   }
  end
 end
@@ -105,7 +130,7 @@ end
 local function layout()
  setup()
  local n=0
- heading:SetText(C.pet and "Arcadia Pet Pulse" or L.missing.." · "..short(C.PreviousName(),15))
+ heading:SetText(C.pet and short(petLabel(),12) or L.missing)
  heading:SetColor(unpack(colors[C.pet and "gold" or "red"]))
  APManage:SetText(C.pet and L.dismiss or L.summon)
  if C.pet or C.Remembered() then APManage:Enable() else APManage:Disable() end
@@ -113,7 +138,7 @@ local function layout()
    n=n+1
    local f=display[n]
    f.row=r;f.icon:SetFile(r.icon)
-   f.title:SetText((r.slot and r.slot.."  " or "")..short(r.slot and r.name or petLabel(),suffix and 16 or 22)..(suffix and " · "..suffix or ""))
+   f.title:SetText(short(r.slot and r.name or petLabel(),suffix and 9 or 16)..(suffix and " · "..suffix or ""))
    visible(_G["APUse"..n],C.Buffs(r)~=nil and r.id~=497972)
  end
  for _,r in ipairs(C.rows) do
@@ -126,7 +151,9 @@ local function layout()
   if i>n then f.row=nil;_G["APUse"..i]:Hide() end
   for _,k in ipairs({"bg","icon","title","value","bar"}) do visible(f[k],i<=n) end
  end
- H=30+n*29
+ H=n==0 and 25 or n*23
+ visible(APPulseHeader,n==0);visible(APPulseEdge,n==0);visible(heading,n==0)
+ expanded=nil
  view:SetSize(W,H);ArcadiaPetPulseHandle:SetSize(W,H)
  if not drag then place() end
  C.dirty=false
@@ -150,6 +177,7 @@ local function render(now)
  if not heading or C.dirty then layout() end
  if not view:IsVisible() then view:Show() end
  if not drag and not d.x and dock~=(PetActionBarFrame and PetActionBarFrame:IsVisible() and PetActionBarFrame or BottomActionBarFrame) then place() end
+ controls(H==25)
  if C.target and C.combat then C.since=C.since or now end
  C.Check(now)
  for _,f in ipairs(display) do
@@ -157,6 +185,8 @@ local function render(now)
    local text,color=C.State(f.row,now)
    if text~=f.text then f.text=text;f.value:SetText(text) end
    if color~=f.color then
+    local rgb=colors[color]
+    f.bg:SetColor(.025+.075*rgb[1],.025+.075*rgb[2],.025+.075*rgb[3])
     f.color=color;f.value:SetColor(unpack(colors[color]));f.bar:SetColor(unpack(colors[color]))
    end
   end
