@@ -26,3 +26,7 @@ The first row uses the pet name for basic attacks. Oak Walker's area strike can 
 
 Install Python and Lupa, then run `python -m unittest discover -v`. The tests simulate client events using Lua 5.1.
 
+
+## License
+
+Copyright 2026 Blackkid. Licensed under the [GNU General Public License v3.0](LICENSE).
